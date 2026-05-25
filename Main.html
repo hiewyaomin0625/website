@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website - Home</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 2px solid #FEA32B;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        header h1 span {
+            color: #FEA32B;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #FEA32B;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #FEA32B;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #FEA32B;
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .nav-card {
+            background-color: #000;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #333;
+        }
+        .nav-card:hover {
+            transform: translateY(-8px);
+            background-color: #FEA32B;
+            color: #000;
+            border-color: #FEA32B;
+        }
+        .nav-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #FEA32B;
+        }
+        .nav-card:hover .icon {
+            color: #000;
+        }
+        .nav-card h2 {
+            margin: 10px 0;
+            font-size: 1.5rem;
+        }
+        .nav-card p {
+            color: #FEA32B;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .nav-card:hover p {
+            color: #000;
+        }
+
+        .overview-box {
+            background-color: #000;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            margin-top: 20px;
+        }
+        .overview-box h3 {
+            color: #FEA32B;
+            margin-top: 0;
+        }
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature-item {
+            background-color: #000;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #FEA32B;
+            font-size: 0.9rem;
+            color: #FEA32B;
+        }
+        .feature-item strong {
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            background-color: #000;
+            color: #FEA32B;
+            border-top: 2px solid #FEA32B;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hiew Yao Min's<span> Website</span></h1>
+        <p>A static web application demonstrating HTML, CSS, and interactive JavaScript programming</p>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Explore My Website</h2>
+        
+        <div class="nav-grid">
+            <a href="PersonalInfo.html" class="nav-card">
+                <span class="icon">👤</span>
+                <h2>Personal Profile</h2>
+                <p>View my student academic credentials, brief biography, interests, and download my official curriculum vitae (CV).</p>
+            </a>
+
+            <a href="Tools.html" class="nav-card">
+                <span class="icon">🧮</span>
+                <h2>Web Utility Tools</h2>
+                <p>Access client-side calculator applications including a Unit Converter, BMI Checker, Calculator, and Income Tax program.</p>
+            </a>
+        </div>
+
+        <div class="overview-box">
+            <h3>Course Assignment Specifications</h3>
+            <p>This website was developed as part of the individual project requirements for <strong>DSPD 1703: Web Programming</strong>. It encompasses foundational structures using clean HTML elements, modern responsive design via pure CSS custom layout blocks, and dynamic event handling scripts driven entirely by JavaScript.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <strong>Validated UI Elements</strong><br>
+                    Fully responsive semantic grid blocks designed to scale seamlessly across desktop views.
+                </div>
+                <div class="feature-item">
+                    <strong>Interactive Logic</strong><br>
+                    Algorithmic tools handling client inputs, real-time float variations, and immediate calculations.
+                </div>
+                <div class="feature-item">
+                    <strong>Document Delivery</strong><br>
+                    Embedded operational links configured for instant browser previewing or background file downloads.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Universiti Teknologi Malaysia • DSPD 1703 Web Programming Assignment</p>
+    </footer>
+
+</body>
+</html>

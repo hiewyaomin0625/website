@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tools Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+        }
+        .navbar {
+            background-color: #000;
+            padding: 15px;
+            border-bottom: 2px solid #FEA32B;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar a span {
+            color: #FEA32B;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .tool-box {
+            background-color: #000;
+            flex: 1 1 450px;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            border: 2px solid #FEA32B;
+        }
+        h2 { color: #FEA32B; margin-top: 0; text-align: center; border-bottom: 2px solid #FEA32B; padding-bottom: 10px; }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #fff; }
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 2px solid #FEA32B;
+            background-color: #000;
+            color: #FEA32B;
+            border-radius: 4px;
+        }
+        input[readonly] {
+            border: 2px solid #fff;
+            background-color: #000;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px;
+            background-color: #FEA32B;
+            color: #000;
+            border: 2px solid #FEA32B;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover { 
+            background-color: #000;
+            color: #FEA32B;
+        }
+        
+        .action-btn {
+            width: 100%;
+            background-color: #FEA32B;
+            border-color: #FEA32B;
+            color: #000;
+            margin-top: 10px;
+        }
+        .action-btn:hover {
+            background-color: #000;
+            border-color: #FEA32B;
+            color: #FEA32B;
+        }
+        
+        .clear-btn {
+            background-color: #000;
+            color: #FEA32B;
+            border-color: #FEA32B;
+        }
+        .clear-btn:hover {
+            background-color: #FEA32B;
+            color: #000;
+        }
+
+        .result-p {
+            background-color: #000;
+            color: #FEA32B;
+            padding: 12px;
+            border-left: 5px solid #FEA32B;
+            font-weight: bold;
+            margin-top: 15px;
+            word-wrap: break-word;
+        }
+        #taxResult { color: #FEA32B; }
+        #bmiResult, #converterResult { color: #FEA32B; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="Main.html"> <span>Home</span> Page</a>
+    </div>
+
+    <div class="tools-grid">
+
+        <div class="tool-box">
+            <h2>Simple Calculator</h2>
+            <div class="input-group">
+                <label for="num1">First Number:</label>
+                <input type="number" id="num1" placeholder="First Number">
+            </div>
+            <div class="input-group">
+                <label for="num2">Second Number:</label>
+                <input type="number" id="num2" placeholder="Second Number">
+            </div>
+            <div class="input-group">
+                <label for="result">Result:</label>
+                <input type="text" id="result" placeholder="Result will show here" readonly>
+            </div>
+            
+            <div class="btn-grid">
+                <button onclick="calculate('add')">Add</button>
+                <button onclick="calculate('subtract')">Subtract</button>
+                <button onclick="calculate('multiply')">Multiply</button>
+                <button onclick="calculate('divide')">Divide</button>
+            </div>
+            <button class="action-btn clear-btn" onclick="clearFields()">Clear Fields</button>
+        </div>
+
+        <div class="tool-box">
+            <h2>Income Tax Calculator</h2>
+            <div class="input-group">
+                <label for="price">Enter Product Price:</label>
+                <input type="number" id="price" placeholder="0.00">
+            </div>
+            
+            <button class="action-btn" onclick="calculateTax()">Calculate Tax</button>
+
+            <p class="result-p">Tax Amount (6%): RM <span id="taxResult">0.00</span></p>
+        </div>
+
+        <div class="tool-box">
+            <h2>Length Unit Converter</h2>
+            <div class="input-group">
+                <label for="unitInput">Enter Value:</label>
+                <input type="number" id="unitInput" placeholder="Type your number here...">
+            </div>
+            
+            <div class="btn-grid">
+                <button onclick="convert('cmToM')">cm to Metre</button>
+                <button onclick="convert('mToCm')">Metre to cm</button>
+                <button onclick="convert('mToKm')">Metre to km</button>
+                <button onclick="convert('kmToM')">Km to Metre</button>
+            </div>
+
+            <p id="converterResult" class="result-p">Result will appear here.</p>
+        </div>
+
+        <div class="tool-box">
+            <h2>BMI Checker</h2>
+            <div class="input-group">
+                <label for="weightInput">Weight (kg):</label>
+                <input type="number" id="weightInput" placeholder="e.g. 65">
+            </div>
+            <div class="input-group">
+                <label for="heightInput">Height (m):</label>
+                <input type="number" id="heightInput" step="0.01" placeholder="e.g. 1.70">
+            </div>
+            <button class="action-btn" onclick="calculateBMI()">Calculate BMI</button>
+            
+            <p id="bmiResult" class="result-p">Result will appear here.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function calculate(operation) {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            let total = 0;
+
+            if (isNaN(n1) || isNaN(n2)) {
+                alert("Please enter valid numbers");
+                return;
+            }
+            switch(operation) {
+                case 'add': total = n1 + n2; break;
+                case 'subtract': total = n1 - n2; break;
+                case 'multiply': total = n1 * n2; break;
+                case 'divide': 
+                    total = n2 !== 0 ? n1 / n2 : "Cannot divide by zero"; 
+                    break;
+            }
+
+            document.getElementById('result').value = total;
+        }
+
+        function clearFields() {
+            document.getElementById('num1').value = "";
+            document.getElementById('num2').value = "";
+            document.getElementById('result').value = "";
+        }
+
+        function calculateTax() {
+            const price = document.getElementById('price').value;
+            if (price === "" || isNaN(price)) {
+                alert("Please enter a valid price amount");
+                return;
+            }
+            const tax = price * 0.06;
+            document.getElementById('taxResult').innerText = tax.toFixed(2);
+        }
+        
+        function convert(type) {
+            var inputVal = document.getElementById('unitInput').value;
+            var resultElement = document.getElementById('converterResult');
+            
+            if (inputVal === "") {
+                resultElement.innerHTML = "Please enter a valid number first.";
+                return;
+            }
+            
+            var num = parseFloat(inputVal);
+            var converted = 0;
+            var outputText = "";
+
+            if (type === 'cmToM') {
+                converted = num / 100;
+                outputText = num + " cm = " + converted.toFixed(4) + " m";
+            } else if (type === 'mToCm') {
+                converted = num * 100;
+                outputText = num + " m = " + converted + " cm";
+            } else if (type === 'mToKm') {
+                converted = num / 1000;
+                outputText = num + " m = " + converted.toFixed(4) + " km";
+            } else if (type === 'kmToM') {
+                converted = num * 1000;
+                outputText = num + " km = " + converted + " m";
+            }
+
+            resultElement.innerHTML = outputText;
+        }
+
+        function calculateBMI() {
+            var weight = parseFloat(document.getElementById('weightInput').value);
+            var height = parseFloat(document.getElementById('heightInput').value);
+            var resultElement = document.getElementById('bmiResult');
+
+            if (isNaN(weight) || isNaN(height) || height <= 0) {
+                resultElement.innerHTML = "Please enter valid numeric weight and height figures.";
+                return;
+            }
+
+            var bmi = weight / (height * height);
+            var category = "";
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                category = "Normal weight";
+            } else if (bmi >= 25 && bmi < 29.9) {
+                category = "Overweight";
+            } else {
+                category = "Obesity";
+            }
+
+            resultElement.innerHTML = "Your BMI is: " + bmi.toFixed(2) + " (" + category + ")";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+        }
+        .navbar {
+            background-color: #000;
+            padding: 15px;
+            border-bottom: 2px solid #FEA32B;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        .navbar a span {
+            color: #FEA32B;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #000;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #FEA32B;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border-bottom: 2px solid #FEA32B;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #FEA32B;
+        }
+        .student-details h2 { margin: 0 0 10px 0; color: #fff; }
+        .student-details h2 span { color: #FEA32B; }
+        .student-details p { margin: 5px 0; color: #FEA32B; }
+        .student-details p strong { color: #fff; }
+
+        h3 { color: #FEA32B; border-left: 4px solid #FEA32B; padding-left: 10px; }
+        p { color: #fff; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border: 1px solid #FEA32B;
+        }
+        table, th, td { border: 1px solid #FEA32B; }
+        th, td { padding: 12px; text-align: left; color: #FEA32B; }
+        th { background-color: #FEA32B; color: #000; }
+        td { color: #fff; }
+
+        .cv-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #000;
+            border-radius: 5px;
+            font-weight: bold;
+            background-color: #FEA32B;
+            border: 2px solid #FEA32B;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background-color: #000;
+            color: #FEA32B;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="Main.html"><span>Home</span></a>
+        <a href="Tools.html"><span>Tools</span></a>
+    </div>
+
+    <div class="container">
+        <div class="profile-header">
+            <img src="me2.jpg" alt="My Profile Photo" class="profile-pic">
+            <div class="student-details">
+                <h2>Hiew Yao Min</h2>
+                <p><strong>Matric No:</strong> AD25DW0502</p>
+                <p><strong>Program:</strong> Diploma of Computer Science</p>
+                <p><strong>Section:</strong> 39</p>
+            </div>
+        </div>
+
+        <h3>Biodata & Personal Interests</h3>
+        <p>I am a student currently taking the Web Programming course. My interests include backend development, writing algorithm code, and exploring creative web UI layouts.</p>
+
+        <h3>Academic Background</h3>
+        <table>
+            <tr>
+                <th>Level</th>
+                <th>Institution</th>
+                <th>Year</th>
+            </tr>
+            <tr>
+                <td>Secondary School (SPM)</td>
+                <td>SMK USJ 13</td>
+                <td>2020 - 2025</td>
+            </tr>
+            <tr>
+                <td>Diploma</td>
+                <td>Universiti Teknologi Malaysia (UTM)</td>
+                <td>2025 - Present</td>
+            </tr>
+        </table>
+
+        <h3>Curriculum Vitae (CV)</h3>
+        <div class="cv-buttons">
+            <a href="cv.html" class="btn" target="_blank">View CV (HTML)</a>
+            <a href="cv.pdf" class="btn" download>Download CV (PDF)</a>
+        </div>
+    </div>
+
+</body>
+</html>
